@@ -1,0 +1,29 @@
+"$schema" = "./pyinfra-metadata-schema-1.0.0.json"
+
+# An operation and a fact may share the same `name`: the type disambiguates them, as in
+# pyinfra's own pyinfra-metadata.toml. The server and Newt deploy namespaces stay distinct.
+[pyinfra.plugins]
+
+[pyinfra.plugins."pangolin-ops"]
+name = "pangolin"
+path = "src/pyinfra_pangolin_kit/operations.py"
+type = "operation"
+tags = ["containers", "security", "system"]
+
+[pyinfra.plugins."pangolin-facts"]
+name = "pangolin"
+path = "src/pyinfra_pangolin_kit/facts.py"
+type = "fact"
+tags = ["containers", "system"]
+
+[pyinfra.plugins."pangolin-server-ops"]
+name = "pangolin_server"
+path = "src/pyinfra_pangolin_kit/server.py"
+type = "operation"
+tags = ["containers", "security", "system"]
+
+[pyinfra.plugins."pangolin-deploy"]
+name = "pangolin_newt"
+path = "src/pyinfra_pangolin_kit/deploy.py"
+type = "deploy"
+tags = ["containers", "security", "system"]

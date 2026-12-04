@@ -1,0 +1,21 @@
+args: []
+kwargs:
+  compose_path: /tmp/docker-compose.yml
+  pangolin_endpoint: wss://pangolin.example.com/tunnel
+  newt_id: immich-home
+  newt_secret: test-secret  # pragma: allowlist secret
+  newt_container_name: newt
+  newt_target_network: newt-net
+  newt_target_services: [immich-server]
+facts:
+  files.FileContents:
+    /tmp/docker-compose.yml:
+      - "services:\n"
+      - "  immich-server:\n"
+      - "    image: ghcr.io/immich-app/immich-server:release\n"
+      - "  postgres:\n"
+      - "    image: postgres:14\n"
+commands:
+  - Write Newt env to /etc/newt/newt.env
+  - Write Newt config to /etc/newt/config.json
+  - Add Newt service to /tmp/docker-compose.yml

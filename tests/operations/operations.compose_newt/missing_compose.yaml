@@ -1,0 +1,10 @@
+args: []
+kwargs:
+  compose_path: /tmp/nonexistent.yml
+  pangolin_endpoint: wss://pangolin.example.com/tunnel
+  newt_id: immich-home
+  newt_secret: test-secret  # pragma: allowlist secret
+  newt_container_name: newt
+exception:
+  name: OperationError
+  message: "Compose file not found: /tmp/nonexistent.yml"

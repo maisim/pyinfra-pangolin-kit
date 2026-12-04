@@ -1,0 +1,64 @@
+default_language_version:
+  python: python3.12
+
+repos:
+  # general checks (see here: https://pre-commit.com/hooks.html)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        args: [--allow-multiple-documents, --unsafe]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      # ruff - linting + formatting, run through uv rather than a pinned hook environment: the two
+      # versions drift apart, and a file formatted by one can be reformatted by the other.
+      - id: ruff
+        name: ruff
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      # Markdown too: since 0.16 ruff formats the Python code blocks it finds in it.
+      - id: ruff-format
+        name: ruff-format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, markdown]
+      # mypy - type checking, run through uv so it checks against the project's environment, like
+      # every hook below.
+      - id: mypy
+        name: mypy
+        entry: uv run mypy --config-file=pyproject.toml src
+        language: system
+        pass_filenames: false
+        types: [python]
+      # docformatter - docstring formatting, from the project's environment rather than from a hook
+      # environment pinning a third copy of the version.
+      - id: docformatter
+        name: docformatter
+        entry: uv run docformatter
+        language: system
+        types: [python]
+        args:
+          - -r
+          - -i
+          - --pre-summary-newline
+          - --make-summary-multi-line
+          - --wrap-summaries
+          - "90"
+          - --wrap-descriptions
+          - "90"
+      - id: pytest
+        name: pytest
+        entry: uv run pytest -q
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: detect-secrets
+        name: detect-secrets
+        entry: uv run detect-secrets-hook --baseline .secrets.baseline
+        language: system

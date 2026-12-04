@@ -1,0 +1,95 @@
+[project]
+name = "pyinfra-pangolin-kit"
+version = "0.1.0"
+description = "Reusable pyinfra helpers to install and operate Pangolin servers, Newt agents, and Pangolin API resources"
+authors = [
+    { name = "Simon Maillard", email = "simon@ogesta.fr" }
+]
+license = { text = "MIT" }
+keywords = [
+    "pyinfra",
+    "pangolin",
+    "newt",
+    "docker",
+    "compose",
+    "infrastructure-as-code",
+    "deployment",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pyinfra>=3.11,<4",
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "pangolin-client>=0.1.0",
+    "pyyaml>=6.0.2,<7",
+    "ruamel.yaml>=0.18",
+]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+
+[project.urls]
+Homepage = "https://github.com/maisim/pyinfra-pangolin-kit"
+Repository = "https://github.com/maisim/pyinfra-pangolin-kit"
+Issues = "https://github.com/maisim/pyinfra-pangolin-kit/issues"
+Changelog = "https://github.com/maisim/pyinfra-pangolin-kit/releases"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyinfra_pangolin_kit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/pyinfra_pangolin_kit",
+    "README.md",
+    "pyproject.toml",
+    "LICENSE",
+    "pyinfra-metadata.toml",
+    "pyinfra-metadata-schema-1.0.0.json",
+]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.16.2",
+    "detect-secrets>=1.4.0",
+    "docformatter==1.7.8",
+    "mypy>=2.3.1",
+    "prek>=0.5.4",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.16.9",
+    "types-pyyaml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+omit = ["*/tests/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

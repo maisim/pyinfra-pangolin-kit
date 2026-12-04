@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a reproducible problem
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the command, the expected result, and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: pyinfra-pangolin-kit, pyinfra, Python, and operating system.
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Paste the traceback or command output. Remove tokens and private hostnames.
+      render: shell
+    validations:
+      required: false
